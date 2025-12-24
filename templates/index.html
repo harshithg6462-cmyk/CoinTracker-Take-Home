@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>₿ Bitcoin Address Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>₿ Bitcoin Address Monitor</h1>
+                <p>Track Bitcoin addresses in real-time • Manual sync mode</p>
+            </div>
+            <button class="sync-btn" onclick="syncAll()" id="syncBtn">
+                ⟳ Sync Now
+            </button>
+        </div>
+
+        <div class="add-form">
+            <h2>Add Bitcoin Address</h2>
+            <form class="form-group" onsubmit="addAddress(event)">
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    id="addressInput" 
+                    placeholder="Enter Bitcoin address (e.g., bc1q0sg9rdst255gtldsmcf8rk0764avqy2h2ksqs5)" 
+                    required
+                />
+                <button type="submit" class="btn-primary">Add Address</button>
+            </form>
+        </div>
+
+        <div id="addressesContainer"></div>
+
+        <div class="footer">
+            <p>🔒 Read-only monitoring • No private keys required • In-memory storage</p>
+            <p style="opacity: 0.7; margin-top: 8px;">Data is cleared on server restart</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
